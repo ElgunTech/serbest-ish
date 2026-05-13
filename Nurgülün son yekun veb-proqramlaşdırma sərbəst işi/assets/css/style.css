@@ -1,0 +1,228 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+:root {
+  --blue: #3A68B8;
+  --blue-dark: #2a4a8a;
+  --bg: #0B1320;
+  --bg-dark: #0A121F;
+}
+
+
+body {
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+header {
+  background-color: var(--bg-dark);
+  padding: 16px 0;
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo { width: 200px; }
+
+nav { display: flex; gap: 24px; }
+
+nav a, .footer-col a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover, .footer-col a:hover {
+  color: var(--blue);
+}
+
+/* DÜYMƏLƏR */
+.btn, .daxil-ol, .daxil-form .submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.daxil-ol { padding: 10px 20px; }
+.daxil-form .submit { display: block; width: 100%; padding: 12px; }
+
+.btn:hover, .daxil-ol:hover, .daxil-form .submit:hover {
+  background-color: var(--blue-dark);
+  color: #fff;
+}
+
+/* BÖLMƏLƏR */
+.tanitim, .ai-tetbiq, footer {
+  padding: 60px 0;
+}
+
+.tanitim {
+  background: linear-gradient(to bottom, var(--bg), #09111E);
+}
+
+footer {
+  background-color: var(--bg-dark);
+}
+
+/* TANITIM */
+.tanitim-wrap, .ai-wrap {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.tanitim-sol, .tanitim-sag, .ai-metn { flex: 1; }
+
+.tanitim-sag img, .ai-wrap > img {
+  width: 100%;
+  flex: 1;
+}
+
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.tanitim-sol h6 {
+  color: var(--blue);
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.tanitim-sol h1, .ai-metn h3 {
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.tanitim-sol h1 { font-size: 48px; }
+.ai-metn h3 { font-size: 36px; font-weight: 700; }
+
+.tanitim-sol p, .ai-metn p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+/* FOOTER */
+.footer-wrap {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+.footer-col h3 { color: var(--blue); margin: 12px 0; }
+.footer-col h6 { color: #fff; padding: 16px 0 12px; }
+.footer-col p  { color: #fff; margin-bottom: 8px; }
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* MODALS */
+#video-modal, #daxil-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+#video-modal { background-color: rgba(0, 0, 0, 0.85); }
+#daxil-modal { background-color: rgba(0, 0, 0, 0.6); }
+
+#video-modal.aktiv, #daxil-modal.aktiv { display: flex; }
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.daxil-box {
+  background-color: var(--bg);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+}
+
+.daxil-header {
+  background-color: var(--bg-dark);
+  border-bottom: 1px solid var(--blue);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.daxil-header h5 { color: #fff; font-weight: 600; }
+
+.daxil-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.daxil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 20px;
+}
+
+.daxil-form label { color: #fff; font-size: 14px; }
+
+.daxil-form input {
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid #333;
+  background-color: var(--bg-dark);
+  color: #fff;
+  font-size: 14px;
+}
+
+/* MOBİL */
+@media (max-width: 768px) {
+  nav { display: none; }
+  .tanitim-wrap, .ai-wrap, .footer-wrap { flex-direction: column; }
+  .tanitim-sol h1 { font-size: 32px; }
+  .ai-metn h3 { font-size: 26px; }
+}
